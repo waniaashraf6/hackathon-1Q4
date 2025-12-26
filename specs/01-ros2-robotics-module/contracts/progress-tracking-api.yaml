@@ -1,0 +1,77 @@
+# API Contract: Progress Tracking for ROS 2 Education Module
+
+## Base URL
+`/api/v1/progress`
+
+## Endpoints
+
+### POST /api/v1/progress/track
+**Description**: Track user progress for a specific chapter or exercise
+
+**Request**:
+```json
+{
+  "userId": "string",
+  "chapterId": "string",
+  "exerciseId": "string",
+  "status": "string",
+  "completionPercentage": "number",
+  "exerciseResult": {
+    "exerciseId": "string",
+    "userAnswer": "string",
+    "isCorrect": "boolean"
+  }
+}
+```
+
+**Response**:
+- 200: Progress successfully tracked
+- 400: Invalid request parameters
+- 401: User not authenticated
+
+### GET /api/v1/progress/user/{userId}
+**Description**: Retrieve user's progress across all chapters
+
+**Response**:
+```json
+{
+  "userId": "string",
+  "progress": [
+    {
+      "chapterId": "string",
+      "status": "string",
+      "completionPercentage": "number",
+      "lastAccessed": "date"
+    }
+  ]
+}
+```
+
+**Response Codes**:
+- 200: Progress data retrieved successfully
+- 401: User not authenticated
+- 404: User not found
+
+### GET /api/v1/progress/chapter/{chapterId}
+**Description**: Retrieve chapter-specific progress and exercises
+
+**Response**:
+```json
+{
+  "chapterId": "string",
+  "title": "string",
+  "content": "string",
+  "exercises": [
+    {
+      "id": "string",
+      "title": "string",
+      "description": "string",
+      "type": "string"
+    }
+  ]
+}
+```
+
+**Response Codes**:
+- 200: Chapter data retrieved successfully
+- 404: Chapter not found
